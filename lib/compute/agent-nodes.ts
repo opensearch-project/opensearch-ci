@@ -181,8 +181,9 @@ export class AgentNodes {
       minimumNumberOfSpareInstances: 1,
       numExecutors: 1,
       amiId: 'ami-05948b27578021012',
-      initScript: 'sudo sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources &&'
-        + ' docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" apt-get upgrade -y &&'
+      initScript: 'sudo sed -i -e "s|http://|https://|g" -e "s|[a-z0-9-]*\\.ec2\\.archive\\.ubuntu\\.com|archive.ubuntu.com|g" /etc/apt/sources.list.d/ubuntu.sources &&'
+        + ' docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" "NEEDRESTART_SUSPEND=1" apt-get upgrade -y'
+        + ' -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" &&'
         + ' sudo update-alternatives --set "java" "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java" && java -version',
       remoteFs: '/var/jenkins',
     };
@@ -196,8 +197,9 @@ export class AgentNodes {
       minimumNumberOfSpareInstances: 2,
       numExecutors: 1,
       amiId: 'ami-05948b27578021012',
-      initScript: 'sudo sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources &&'
-        + ' docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" apt-get upgrade -y &&'
+      initScript: 'sudo sed -i -e "s|http://|https://|g" -e "s|[a-z0-9-]*\\.ec2\\.archive\\.ubuntu\\.com|archive.ubuntu.com|g" /etc/apt/sources.list.d/ubuntu.sources &&'
+        + ' docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" "NEEDRESTART_SUSPEND=1" apt-get upgrade -y'
+        + ' -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" &&'
         + ' sudo update-alternatives --set "java" "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java" && java -version',
       remoteFs: '/var/jenkins',
     };
