@@ -181,7 +181,8 @@ export class AgentNodes {
       minimumNumberOfSpareInstances: 1,
       numExecutors: 1,
       amiId: 'ami-05948b27578021012',
-      initScript: 'docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" apt-get upgrade -y &&'
+      initScript: 'sudo sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources &&'
+        + ' docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" apt-get upgrade -y &&'
         + ' sudo update-alternatives --set "java" "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java" && java -version',
       remoteFs: '/var/jenkins',
     };
@@ -195,7 +196,8 @@ export class AgentNodes {
       minimumNumberOfSpareInstances: 2,
       numExecutors: 1,
       amiId: 'ami-05948b27578021012',
-      initScript: 'docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" apt-get upgrade -y &&'
+      initScript: 'sudo sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources &&'
+        + ' docker ps && sudo apt-get update -y && sudo env "DEBIAN_FRONTEND=noninteractive" apt-get upgrade -y &&'
         + ' sudo update-alternatives --set "java" "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java" && java -version',
       remoteFs: '/var/jenkins',
     };
