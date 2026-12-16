@@ -241,7 +241,7 @@ if __name__ == "__main__":
     print_hello()
 EOF
 ```
-To use above example, you need to write the contents of the script to a file, say example.txt and pass the path of example.txt to `additionalCommands` paramter.   
+To use above example, you need to write the contents of the script to a file, say example.txt and pass the path of example.txt to `additionalCommands` parameter.   
 Usage:
 ```
 npm run cdk deploy OpenSearch-CI-Dev -- -c useSsl=false -c additionalCommands='./example.txt'
