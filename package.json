@@ -1,6 +1,6 @@
 {
   "name": "opensearch-ci-stack",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "bin": {
     "ci": "bin/ci-stack.js"
   },
