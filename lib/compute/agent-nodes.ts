@@ -131,7 +131,7 @@ export class AgentNodes {
     };
     this.AL2023_X64_BENCHMARK_TEST = {
       agentType: 'unix',
-      customDeviceMapping: '/dev/xvda=:600:true:gp3:6000:encrypted:500',
+      customDeviceMapping: '/dev/xvda=:900:true:gp3:6000:encrypted:500',
       workerLabelString: ['Jenkins-Agent-AL2023-X64-M52xlarge-Benchmark-Test', 'benchmark'],
       instanceType: 'C52xlarge',
       remoteUser: 'ec2-user',
